@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YorguteHub • ScriptBlox Style</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: #0a0a0a;
+      color: #e5e7eb;
+    }
+    header {
+      background: #0f0f0f;
+      padding: 16px 22px;
+      border-bottom: 1px solid #1f1f1f;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #22c55e;
+    }
+    header input {
+      margin-left: auto;
+      padding: 10px 14px;
+      width: 320px;
+      border-radius: 10px;
+      border: 1px solid #222;
+      background: #0a0a0a;
+      color: #fff;
+      outline: none;
+    }
+    main {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #0f0f0f;
+      border: 1px solid #1f1f1f;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      border-color: #22c55e;
+      transform: translateY(-3px);
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+    .tag {
+      background: #052e16;
+      color: #22c55e;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    button {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 12px;
+      color: #6b7280;
+      border-top: 1px solid #1f1f1f;
+    }
+    nav#tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #1f1f1f;
+      background: #0a0a0a;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .tab.active {
+      background: #22c55e;
+      color: #052e16;
+      border-color: #22c55e;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #1f1f1f;
+      background: #0f0f0f;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .tab.active {
+      background: #22c55e;
+      color: #052e16;
+      border-color: #22c55e;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>YorguteHub</h1>
+  <nav id="tabs">
+    <button class="tab active" data-filter="all">All</button>
+    <button class="tab" data-filter="Universal">Universal</button>
+    <button class="tab" data-filter="MM2">MM2</button>
+    <button class="tab" data-filter="Blox Fruits">Blox Fruits</button>
+    <button class="tab" data-filter="Hub">Hub</button>
+  </nav>
+  <input type="text" id="search" placeholder="Search scripts..." />
+</header>
+
+<main id="list"></main>
+
+<footer>
+  Offline Script Hub • estilo ScriptBlox • sem HTTPS
+</footer>
+
+<script>
+  const scripts = [
+    // ================= UNIVERSAIS =================
+    { nome: "Universal Fly", tag: "Universal", codigo: "print('Fly carregado')" },
+    { nome: "Infinite Yield", tag: "Admin", codigo: "loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()" },
+    { nome: "Dark Dex V4", tag: "Utility", codigo: "loadstring(game:HttpGet('https://raw.githubusercontent.com/infyiff/backup/main/dex.lua'))()" },
+    { nome: "Simple ESP", tag: "ESP", codigo: "print('ESP carregado')" },
+    { nome: "Universal Aimbot", tag: "Combat", codigo: "print('Aimbot carregado')" },
+    { nome: "FPS Booster", tag: "Utility", codigo: "print('FPS Boost ativado')" },
+    { nome: "Server Hop", tag: "Utility", codigo: "print('Server Hop pronto')" },
+    { nome: "Anti AFK", tag: "Utility", codigo: "print('Anti AFK ativo')" },
+
+    // ================= MURDER MYSTERY 2 =================
+    { nome: "MM2 ESP Players", tag: "MM2", codigo: "print('MM2 ESP carregado')" },
+    { nome: "MM2 Coin Farm", tag: "MM2", codigo: "print('Auto Farm de moedas MM2')" },
+    { nome: "MM2 God Mode", tag: "MM2", codigo: "print('God Mode MM2 ativado')" },
+
+    // ================= BLOX FRUITS =================
+    { nome: "Blox Fruits Auto Farm", tag: "Blox Fruits", codigo: "print('Auto Farm Blox Fruits')" },
+    { nome: "Blox Fruits Teleport", tag: "Blox Fruits", codigo: "print('Teleport Blox Fruits')" },
+    { nome: "Blox Fruits Auto Stats", tag: "Blox Fruits", codigo: "print('Auto Stats Blox Fruits')" },
+
+    // ================= HUB =================
+    { nome: "YorguteHub (Premium)", tag: "Hub", codigo: "-- cole aqui seu script premium completo" }
+  ];
+
+  const list = document.getElementById('list');
+  const search = document.getElementById('search');
+  const tabs = document.querySelectorAll('.tab');
+
+  let currentFilter = 'all';
+
+  function getFiltered() {
+    return scripts.filter(s => {
+      const matchTab = currentFilter === 'all' || s.tag === currentFilter;
+      const q = search.value.toLowerCase();
+      const matchSearch = s.nome.toLowerCase().includes(q) || s.tag.toLowerCase().includes(q);
+      return matchTab && matchSearch;
+    });
+  }
+
+  function render(data) {
+    list.innerHTML = '';
+    data.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <h3>${s.nome}</h3>
+        <div class="meta">
+          <span class="tag">${s.tag}</span>
+          <span>PC</span>
+        </div>
+        <button data-i="${i}">Copy Script</button>
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentFilter = tab.dataset.filter;
+      render(getFiltered());
+    });
+  });
+
+  list.addEventListener('click', e => {
+    if (e.target.tagName === 'BUTTON') {
+      const s = scripts[e.target.dataset.i].codigo;
+      const t = document.createElement('textarea');
+      t.value = s;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand('copy');
+      document.body.removeChild(t);
+      alert('Script copiado!');
+    }
+  });
+
+  search.addEventListener('input', () => {
+    render(getFiltered());
+  });
+
+    render(scripts);
+</script>
+
+</body>
+</html>
